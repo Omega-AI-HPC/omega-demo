@@ -1,0 +1,26 @@
+# Keep the build context minimal and the image small / reproducible.
+.git
+.github
+.gitignore
+.dockerignore
+README.md
+LICENSE
+
+# Generated artifact (the job writes this at runtime; never bake it in).
+result.json
+
+# Python caches / virtualenvs / tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
