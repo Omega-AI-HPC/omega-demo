@@ -1,0 +1,44 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      # `groups` defaults to applies-to: version-updates, so security PRs need
+      # their own entry or they arrive one-per-advisory (the 21-PR pileup).
+      pip-security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
+      pip-minor-patch:
+        applies-to: "version-updates"
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    labels:
+      - "dependencies"
+      - "python"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      actions-security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
+      actions-all:
+        applies-to: "version-updates"
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "github-actions"
